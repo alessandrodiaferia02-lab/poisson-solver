@@ -5,7 +5,7 @@ program poisson1
   real(8) :: V_left, V_right, L, h, rho_0, eps
   real(8), allocatable :: x(:), a(:), b(:), c(:), d(:), phi(:), phi_ex(:)  
  !Parameters
-   N = 4           !number of cells
+   N = 10           !number of cells
    L = 2.d-3        !distance between the electrodes
    h = L/N          !cell lenght
    V_left = 10.d3   !voltage at L-electrode
