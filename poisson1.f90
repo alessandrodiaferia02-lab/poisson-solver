@@ -11,7 +11,7 @@ program poisson1
    V_left = 10.d3   !voltage at L-electrode
    V_right = 0.d0   !voltage at R-electrode
    eps = eps_0      !permittivity of air
-   rho_0 = 0.d0     !charge density
+   rho_0 = 0.05d0     !charge density
    allocate (x(N), a(N), b(N), c(N), d(N), phi(N), phi_ex(N))
  !Mesh
    do i=1, N
