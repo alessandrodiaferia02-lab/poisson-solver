@@ -2,11 +2,11 @@ program poisson1
  implicit none
   integer :: N, i
   real(8), parameter :: eps_0 = 8.8541878128d-12
-  real(8) :: V_left, V_right, L, h, rho_0, eps
+  real(8) :: V_left, V_right, L, h, rho_0, eps, err_max
   real(8), allocatable :: x(:), a(:), b(:), c(:), d(:), phi(:), phi_ex(:)  
  !Parameters
-   N = 10           !number of cells
-   L = 2.d-3        !distance between the electrodes
+   read *, N        !number of cells read from keypad
+   L = 2.d-3        !distance between the electrodes in metres
    h = L/N          !cell lenght
    V_left = 10.d3   !voltage at L-electrode
    V_right = 0.d0   !voltage at R-electrode
@@ -17,7 +17,7 @@ program poisson1
    do i=1, N
     x(i) = (i-0.5d0)*h
    end do  
-   print *, x(:)
+   !print *, x(:)
  !Assembly
    do i=2, N-1
     a(i) = -eps/h
@@ -44,14 +44,18 @@ program poisson1
    do i=1, N
      phi_ex(i) = V_left + (V_right - V_left)*x(i)/L + (rho_0*x(i)*(L-x(i)))/(2*eps)
     end do
+  err_max = maxval(abs(phi-phi_ex)/(V_left-V_right))
   !print *, phi_ex(:)
   !print *, phi(:)
   open(unit=7, file = "poisson1.txt", status = "replace")
   do i=1, N
-   write(7, *)     i, x(i), phi(i), phi_ex(i)
+   write(7,*)     i, x(i), phi(i), phi_ex(i)
   end do
   close(7)
-  print *, "max relative error = ", maxval(abs(phi-phi_ex))/(V_left-V_right) 
+  open(unit=8, file= "convergence.txt", position= "append")                   !adds text at the end of the file
+  write(8,*)      N, h, err_max
+  close(8) 
+  print *, "N =", N, "  err_max =", err_max
    contains 
     subroutine thomas(N, a, b, c, d, phi)
      implicit none
