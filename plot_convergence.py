@@ -17,7 +17,7 @@ ax.set_yscale("log")
 ax.set_xlabel("h(mm)")
 ax.set_ylabel("max relative error")
 ax.legend()
-ax.set_title("max relative error vs cell length with reference line")
+ax.set_title("Convergence")
 fig.tight_layout()
 fig.savefig("convergence.png", dpi=150)
 for i in range(5):

@@ -1,0 +1,12 @@
+*.mod
+*.o
+*.txt
+poisson1
+poisson2
+poisson3
+thomas_test
+mesh
+hello
+hello.f90
+mesh.f90
+thomas_test.f90

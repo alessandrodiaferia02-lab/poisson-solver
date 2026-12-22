@@ -1,5 +1,8 @@
+!Step 2: 1D Poisson equation, two materials (air/water), no charge.
+!Harmonic-mean permittivity at the faces; verified against the exact piecewise-linear solution.
 program poisson2
-!Declarations
+ use thomas_module
+ !Declarations
  implicit none
   integer :: N, i, n_gas
   real(8), parameter :: eps_0 = 8.8541878128d-12
@@ -8,7 +11,7 @@ program poisson2
 !Parameters
    read *, N        !number of cells read from keyboard
    L = 2.d-3        !distance between the electrodes in metres
-   h = L/N          !cell lenght
+   h = L/N          !cell length
    d1 = 1.d-3       !position of the interface
    V_left = 10.d3   !voltage at L-electrode
    V_right = 0.d0   !voltage at R-electrode
@@ -26,8 +29,8 @@ program poisson2
     !(we have built the mesh in such way that the two half-cells on each side of the interface have the same length h/2,
     !which gives the simple harmonic mean; otherwise a distance-weighted harmonic mean would be needed.)
      n_gas = nint(d1/h)
-     if ((abs(n_gas*h - d1)) > 1.d-12*L) then                        !relative tolerance is essential since e have rounding errors
-      print *, "Error: interface doesnt lie on a cell face!"
+     if ((abs(n_gas*h - d1)) > 1.d-12*L) then                        !relative tolerance is essential since we have rounding errors
+      print *, "Error: interface doesn't lie on a cell face!"
       stop
      end if
 !Material properties
@@ -39,7 +42,7 @@ program poisson2
     eps(i) = eps_2
    end do     
 !Assembly  
- !The other material introduces the need of a harmonic mean eps_h
+ !The other material introduces the need for a harmonic mean eps_h
   !Internal faces: eps_h(i) is the permittivity at face i+1/2,
   !i.e. the harmonic mean of eps(i) and eps(i+1)
    do i=1, N-1
@@ -81,30 +84,5 @@ program poisson2
    do i=1, N
     write(7,*)    i, x(i), phi(i), phi_ex(i)
    end do
-  close(7)
-   contains 
-    subroutine thomas(N, a, b, c, d, phi)
-     implicit none
-      integer, intent(in) :: N
-      real(8), intent(in) :: a(N), b(N), c(N), d(N)
-      real(8), intent(out) :: phi(N)
-      integer :: i
-      real(8) :: cp(N), dp(N), m
-      !Forward
-       cp(1) = c(1)/b(1)
-       dp(1) = d(1)/b(1)
-       do i=2, N
-        m = b(i) - a(i)*cp(i-1)             
-        cp(i) = c(i)/m                      
-        dp(i) = (d(i) - a(i)*dp(i-1))/m     
-       end do
-        phi(N) = dp(N)
-      !Backward
-       do i=N-1, 1, -1
-        phi(i) = dp(i) - cp(i)*phi(i+1)
-       end do
-    end subroutine thomas
+  close(7) 
 end program poisson2
-
-         
-

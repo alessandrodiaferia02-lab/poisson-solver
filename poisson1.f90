@@ -1,4 +1,5 @@
 program poisson1
+ use thomas_module
  implicit none
   integer :: N, i
   real(8), parameter :: eps_0 = 8.8541878128d-12
@@ -35,7 +36,7 @@ program poisson1
    b(N) = 3*eps/h
    c(N) = 0.d0
    d(N) = rho_0*h + 2*V_right*eps/h
-  !Fosse stata rho non uniforme sarebbe bastato allocare rho come un vettore con un valore per cella
+  !If rho had been non-uniform, it would have sufficed to allocate rho as a vector with one value per cell.
  do i = 1, N
     !print *, i, a(i), b(i), c(i), d(i)
  end do
@@ -56,28 +57,7 @@ program poisson1
   write(8,*)      N, h, err_max
   close(8) 
   print *, "N =", N, "  err_max =", err_max
-   contains 
-    subroutine thomas(N, a, b, c, d, phi)
-     implicit none
-      integer, intent(in) :: N
-      real(8), intent(in) :: a(N), b(N), c(N), d(N)
-      real(8), intent(out) :: phi(N)
-      integer :: i
-      real(8) :: cp(N), dp(N), m
-      !Forward
-       cp(1) = c(1)/b(1)
-       dp(1) = d(1)/b(1)
-       do i=2, N
-        m = b(i) - a(i)*cp(i-1)             !coeff che moltiplica x(i) dopo aver sostituito la riga precedente
-        cp(i) = c(i)/m                      !coeff che moltiplica la sopra-diag dopo sostituzione e divisione
-        dp(i) = (d(i) - a(i)*dp(i-1))/m     !coeff che moltiplica il termine noto dopo sostituzione e divisione
-       end do
-        phi(N) = dp(N)
-      !Backward
-       do i=N-1, 1, -1
-        phi(i) = dp(i) - cp(i)*phi(i+1)
-       end do
-    end subroutine thomas
+   
    
     
 

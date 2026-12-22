@@ -1,6 +1,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
+#Plot step 1
 #Data
 data = np.loadtxt("poisson1.txt")   # imports data from file
 x = data[:, 1]                      # column 1 (different from Fortran, counting starts at 0)
@@ -12,6 +13,7 @@ err = np.abs(phi - phi_ex) / (V_left - V_right)
 x = x*1e3                                       # convertes in mm for plot visibility
 phi = phi*1e-3                                 # " " " "
 phi_ex = phi_ex*1e-3                           # " " " "
+#Plot
 fig, (ax1, ax2) = plt.subplots(1,2, figsize = (11,4))             # creates two panels
 ax1.plot(x, phi, "o", label="FV (N=10)")                          # creates first plot in panel 1
 ax1.plot(x, phi_ex, "-", label ="exact")                          # creates second plot in panel 1
