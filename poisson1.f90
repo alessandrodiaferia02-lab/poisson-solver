@@ -1,3 +1,5 @@
+!Step 1: 1D Poisson equation, single material, uniform volume charge.
+!Cell-centred finite volumes; verified against the exact parabola (second-order convergence).
 program poisson1
  use thomas_module
  implicit none
@@ -6,9 +8,9 @@ program poisson1
   real(8) :: V_left, V_right, L, h, rho_0, eps, err_max
   real(8), allocatable :: x(:), a(:), b(:), c(:), d(:), phi(:), phi_ex(:)  
  !Parameters
-   read *, N        !number of cells read from keypad
+   read *, N        !number of cells read from keyboard
    L = 2.d-3        !distance between the electrodes in metres
-   h = L/N          !cell lenght
+   h = L/N          !cell length
    V_left = 10.d3   !voltage at L-electrode
    V_right = 0.d0   !voltage at R-electrode
    eps = eps_0      !permittivity of air
@@ -37,9 +39,6 @@ program poisson1
    c(N) = 0.d0
    d(N) = rho_0*h + 2*V_right*eps/h
   !If rho had been non-uniform, it would have sufficed to allocate rho as a vector with one value per cell.
- do i = 1, N
-    !print *, i, a(i), b(i), c(i), d(i)
- end do
  !Thomas
   call thomas(N, a, b, c, d, phi)
    do i=1, N
@@ -57,11 +56,6 @@ program poisson1
   write(8,*)      N, h, err_max
   close(8) 
   print *, "N =", N, "  err_max =", err_max
-   
-   
-    
-
-
 end program
 
 

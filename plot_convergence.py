@@ -14,7 +14,7 @@ err_ref = 0.5*C*h**2                   #0.5 before C it's just to translate the 
 ax.plot(h, err_ref, "k--", label = "slope 2")
 ax.set_xscale("log")
 ax.set_yscale("log")
-ax.set_xlabel("h(mm)")
+ax.set_xlabel("h [mm]")
 ax.set_ylabel("max relative error")
 ax.legend()
 ax.set_title("Convergence")
