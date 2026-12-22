@@ -267,7 +267,7 @@ python3 plot_profile3.py
 - Interface on a cell face: an arbitrary one would require a distance-weighted harmonic mean.
 - $\rho$ and $\sigma$ are prescribed: a time-dependent $\sigma$, as in discharge models, would require charge transport equations.
 - Steps 2 and 3 are verified with $\rho = 0$ only; a convergence study with $\rho \neq 0$ in both materials is a natural extension.
-- Next step: a 2D droplet geometry, which requires an iterative solver and a treatment of curved interfaces.
+- Next step: a 2D droplet geometry.
 
 ## Use of AI
 
